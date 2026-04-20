@@ -1,0 +1,23 @@
+# Browser profile contains session cookies — DO NOT COMMIT
+profile/
+logs/
+
+# Notification credentials — DO NOT COMMIT
+.env
+
+# Claude Code per-user settings (contain absolute paths with your username).
+# Shared .claude/settings.json IS committed; only this one is excluded.
+.claude/settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+*.swp
