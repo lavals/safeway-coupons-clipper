@@ -60,9 +60,15 @@ def _notify_osa(title: str, message: str) -> None:
 
 
 def _notify_imessage(to: str, message: str) -> None:
+    # Service must be "iMessage" or "SMS". SMS routes through Text Message
+    # Forwarding on a paired iPhone — required for non-iMessage numbers
+    # (e.g. Google Voice, carriers that never activated iMessage).
+    service = os.environ.get("NOTIFY_IMESSAGE_SERVICE", "iMessage").strip() or "iMessage"
+    if service not in ("iMessage", "SMS"):
+        raise RuntimeError(f"NOTIFY_IMESSAGE_SERVICE must be 'iMessage' or 'SMS', got {service!r}")
     script = (
         'tell application "Messages"\n'
-        '  set targetService to 1st service whose service type = iMessage\n'
+        f'  set targetService to 1st service whose service type = {service}\n'
         f'  set targetBuddy to buddy "{_osa_escape(to)}" of targetService\n'
         f'  send "{_osa_escape(message)}" to targetBuddy\n'
         'end tell'
